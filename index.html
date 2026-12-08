@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145c45"><meta name="description" content="Aplikasi belajar seni tilawah Al-Qur'an">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Ridho Tilawah</title>
+<style>
+:root{--green:#145c45;--deep:#0c3d30;--gold:#d6ad58;--bg:#f4f7f4;--ink:#182923;--muted:#64756d;--line:#dce6df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,var(--deep),var(--green));color:white;padding:22px max(18px,calc((100vw - 1050px)/2));}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border:1px solid #ffffff70;border-radius:15px;display:grid;place-items:center;font-size:25px;color:#f2d58d}
+h1{font-size:23px;margin:0}header p{margin:5px 0 0;color:#dcebe3;font-size:13px}
+nav{display:flex;gap:7px;overflow:auto;padding:12px max(14px,calc((100vw - 1050px)/2));background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:0;border-radius:999px;padding:10px 15px;background:#edf3ef;color:var(--green);white-space:nowrap;font-weight:650}
+nav button.active{background:var(--green);color:white}
+main{max-width:1050px;margin:auto;padding:20px 16px 55px}.page{display:none}.page.active{display:block}
+.hero{background:#e7f0e9;border:1px solid #d5e5d9;border-radius:20px;padding:20px;margin-bottom:17px}
+.hero h2{margin:0 0 7px;color:var(--deep)}.hero p{margin:0;color:#4d6257;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 3px 12px #163b2510}
+.card h3{margin:0 0 7px;color:var(--deep);font-size:17px}.muted{color:var(--muted);font-size:13px}
+.pill{display:inline-block;background:#edf4ef;color:var(--green);padding:5px 9px;border-radius:999px;font-size:12px;margin:3px 3px 0 0}
+button,.btn{cursor:pointer}.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:11px 15px;font-weight:650}.secondary{background:#edf3ef;color:var(--green);border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-weight:600}
+input,textarea,select{width:100%;border:1px solid #cbd9d0;border-radius:10px;padding:11px;background:white;color:var(--ink);font:inherit;margin:5px 0 12px}
+textarea{min-height:100px;resize:vertical}.field{margin:12px 0}.field label{font-size:13px;font-weight:650;color:#42574c}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.list{display:grid;gap:10px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border:1px solid var(--line);padding:13px;border-radius:13px}
+.item strong{display:block}.audio-row{padding:13px;background:#f8faf8;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+audio{width:100%;margin-top:8px}.ayah{font-family:serif;font-size:25px;line-height:1.9;text-align:right;direction:rtl;background:#fbfcfa;border:1px solid var(--line);padding:18px;border-radius:12px;margin:12px 0}
+.notice{padding:12px;border-radius:11px;background:#fff8e8;color:#70551d;border:1px solid #f0dfb8;font-size:13px;line-height:1.5}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(min-width:700px){main{padding-top:26px}.hero{padding:26px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">۞</div><div><h1>Ridho Tilawah</h1><p>Ruang belajar maqam, ayat, dan rekaman tilawah</p></div></div></header>
+<nav id="nav">
+<button class="active" data-page="beranda">Beranda</button><button data-page="maqam">Maqam</button><button data-page="ayat">Ayat & Latihan</button><button data-page="audio">Koleksi Qari</button><button data-page="rekam">Rekam Suara</button>
+</nav>
+<main>
+<section id="beranda" class="page active">
+<div class="hero"><h2>Belajar tilawah secara bertahap</h2><p>Pilih maqam, siapkan ayat latihan, dengarkan contoh qari, lalu rekam bacaan sendiri untuk evaluasi.</p></div>
+<div class="grid">
+<div class="card"><h3>14 kelompok variasi</h3><p class="muted">Empat kelompok maqam berdasarkan catatan rancangan awal.</p><button class="secondary" onclick="showPage('maqam')">Buka daftar maqam</button></div>
+<div class="card"><h3>Ayat pilihan</h3><p class="muted">Simpan potongan ayat dan catatan latihan sendiri.</p><button class="secondary" onclick="showPage('ayat')">Atur ayat</button></div>
+<div class="card"><h3>Audio para qari</h3><p class="muted">Masukkan rekaman qari A, B, C, dan seterusnya.</p><button class="secondary" onclick="showPage('audio')">Kelola audio</button></div>
+</div>
+<hr><div class="notice">Catatan: teks ayat tidak diisi otomatis pada versi awal ini agar tidak ada kesalahan penyalinan mushaf. Masukkan teks dengan merujuk mushaf tepercaya. Audio dan data latihan tersimpan di perangkat/browser yang digunakan.</div>
+</section>
+
+<section id="maqam" class="page">
+<div class="hero"><h2>Daftar maqam dan variasi</h2><p>Pilih variasi sebagai fokus latihan. Penamaan mengikuti catatan awal dan dapat Anda ubah sesuai istilah guru tilawah.</p></div>
+<div id="maqamList" class="grid"></div>
+</section>
+
+<section id="ayat" class="page">
+<div class="hero"><h2>Ayat & potongan latihan</h2><p>Buat daftar ayat, lalu bagi menjadi potongan sesuai kebutuhan latihan.</p></div>
+<div class="card">
+<h3>Tambah ayat latihan</h3>
+<div class="field"><label>Nama surah</label><input id="surah" placeholder="Contoh: Al-Fatihah"></div>
+<div class="grid">
+<div class="field"><label>Ayat mulai</label><input id="start" type="number" min="1" placeholder="1"></div>
+<div class="field"><label>Ayat sampai</label><input id="end" type="number" min="1" placeholder="7"></div>
+</div>
+<div class="field"><label>Teks Arab (salin dengan teliti dari mushaf)</label><textarea id="arab" dir="rtl" placeholder="Tempel teks ayat di sini..."></textarea></div>
+<div class="field"><label>Fokus maqam</label><select id="focus"></select></div>
+<div class="field"><label>Catatan pembagian / waqaf</label><textarea id="notes" placeholder="Contoh: bagian 1, bagian 2, tanda waqaf, atau catatan guru..."></textarea></div>
+<button class="primary" onclick="addAyah()">Simpan ayat latihan</button>
+</div>
+<h3 style="margin-top:22px">Ayat tersimpan</h3><div id="ayahList" class="list"></div>
+</section>
+
+<section id="audio" class="page">
+<div class="hero"><h2>Koleksi audio qari</h2><p>Kelompokkan rekaman berdasarkan nama qari, maqam, variasi, dan ayat yang dibaca.</p></div>
+<div class="card">
+<h3>Tambah rekaman qari</h3>
+<div class="field"><label>Nama / kode qari</label><input id="qari" placeholder="Contoh: Qari A"></div>
+<div class="field"><label>Maqam dan variasi</label><select id="audioMaqam"></select></div>
+<div class="field"><label>Surah dan ayat</label><input id="audioAyah" placeholder="Contoh: Al-Baqarah 1–5"></div>
+<div class="field"><label>Pilih file audio</label><input id="audioFile" type="file" accept="audio/*"></div>
+<button class="primary" onclick="addAudio()">Simpan audio</button>
+</div>
+<h3 style="margin-top:22px">Perpustakaan audio</h3><div id="audioList" class="list"></div>
+</section>
+
+<section id="rekam" class="page">
+<div class="hero"><h2>Rekam latihan tilawah</h2><p>Rekam bacaan Anda, beri label maqam dan ayat, lalu dengarkan kembali.</p></div>
+<div class="card">
+<div class="field"><label>Nama rekaman</label><input id="recordName" placeholder="Contoh: Latihan Bayati ayat 1–3"></div>
+<div class="field"><label>Maqam</label><select id="recordMaqam"></select></div>
+<div class="field"><label>Ayat</label><input id="recordAyah" placeholder="Nama surah dan nomor ayat"></div>
+<div class="actions"><button class="primary" id="startRec">Mulai merekam</button><button class="secondary" id="stopRec" disabled>Berhenti</button></div>
+<p id="recStatus" class="muted">Izinkan akses mikrofon saat diminta browser.</p>
+<audio id="preview" controls hidden></audio>
+<button class="primary" id="saveRec" hidden>Simpan rekaman</button>
+</div>
+<h3 style="margin-top:22px">Hasil rekaman</h3><div id="recordList" class="list"></div>
+</section>
+</main>
+<footer>Ridho Tilawah · Versi prototipe awal</footer>
+<script>
+const maqams=[
+["Bayati",["Qarar","Nawa","Husaini","Jawab / Mumtaat","Jawabul Jawab / Syuri"]],
+["Hijaz",["Ashi","Kar","Karkur"]],
+["Nahawand",["Awal Maqam","Nahawand","Jawab Nahawand"]],
+["Rast",["Awal","Syabir","Al-Nawad / Zinjira"]]
+];
+const allMaqam=maqams.flatMap(([m,vs])=>vs.map(v=>m+" — "+v));
+const dbName="ridho-tilawah-db";
+let db, recorder, chunks=[], pendingBlob=null;
+function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(dbName,1);r.onupgradeneeded=()=>{let d=r.result;["audios","records"].forEach(s=>{if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:"id",autoIncrement:true})})};r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
+function store(name,mode="readonly"){return db.transaction(name,mode).objectStore(name)}
+function getAll(name){return new Promise((res,rej)=>{let r=store(name).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function addDB(name,obj){return new Promise((res,rej)=>{let r=store(name,"readwrite").add(obj);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function deleteDB(name,id){return new Promise(res=>{let r=store(name,"readwrite").delete(id);r.onsuccess=()=>res()})}
+function fillSelect(id){document.getElementById(id).innerHTML=allMaqam.map(x=>`<option>${esc(x)}</option>`).join("")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));if(id==="ayat")renderAyah();if(id==="audio")renderAudio();if(id==="rekam")renderRecords()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function renderMaqam(){document.getElementById("maqamList").innerHTML=maqams.map(([m,vs])=>`<div class="card"><h3>${esc(m)}</h3>${vs.map(v=>`<span class="pill">${esc(v)}</span>`).join("")}<p class="muted">Pilih satu variasi sebagai fokus mendengar dan menirukan contoh guru/qari.</p></div>`).join("")}
+async function addAyah(){let s=surah.value.trim(),a=Number(start.value),b=Number(end.value),t=arab.value.trim();if(!s||!a||!b||b<a||!t){alert("Lengkapi surah, rentang ayat, dan teks Arab.");return}let arr=JSON.parse(localStorage.getItem("rt_ayah")||"[]");arr.push({id:Date.now(),surah:s,start:a,end:b,text:t,focus:focus.value,notes:notes.value});localStorage.setItem("rt_ayah",JSON.stringify(arr));surah.value=start.value=end.value=arab.value=notes.value="";renderAyah()}
+function renderAyah(){let arr=JSON.parse(localStorage.getItem("rt_ayah")||"[]");ayahList.innerHTML=arr.length?arr.map(x=>`<div class="card"><h3>${esc(x.surah)} · ${x.start}–${x.end}</h3><span class="pill">${esc(x.focus)}</span><div class="ayah">${esc(x.text)}</div><p class="muted">${esc(x.notes)}</p><button class="secondary" onclick="removeAyah(${x.id})">Hapus</button></div>`).join(""):'<p class="muted">Belum ada ayat. Tambahkan ayat latihan di atas.</p>'}
+function removeAyah(id){let a=JSON.parse(localStorage.getItem("rt_ayah")||"[]").filter(x=>x.id!==id);localStorage.setItem("rt_ayah",JSON.stringify(a));renderAyah()}
+async function addAudio(){let f=audioFile.files[0];if(!f){alert("Pilih file audio terlebih dahulu.");return}await addDB("audios",{qari:qari.value.trim()||"Qari tanpa nama",maqam:audioMaqam.value,ayah:audioAyah.value.trim(),name:f.name,type:f.type,blob:f,created:Date.now()});qari.value=audioAyah.value="";audioFile.value="";renderAudio()}
+async function renderAudio(){let arr=await getAll("audios");audioList.innerHTML=arr.length?arr.map(x=>`<div class="audio-row"><strong>${esc(x.qari)}</strong><div class="muted">${esc(x.maqam)} · ${esc(x.ayah)} · ${esc(x.name)}</div><audio controls src="${URL.createObjectURL(x.blob)}"></audio><button class="secondary" onclick="removeAudio(${x.id})">Hapus</button></div>`).join(""):'<p class="muted">Belum ada audio qari yang diunggah.</p>'}
+async function removeAudio(id){await deleteDB("audios",id);renderAudio()}
+startRec.onclick=async()=>{try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{pendingBlob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});preview.src=URL.createObjectURL(pendingBlob);preview.hidden=false;saveRec.hidden=false;stream.getTracks().forEach(t=>t.stop())};recorder.start();startRec.disabled=true;stopRec.disabled=false;recStatus.textContent="Sedang merekam…"}catch(e){recStatus.textContent="Mikrofon tidak dapat diakses. Periksa izin browser dan gunakan HTTPS."}};
+stopRec.onclick=()=>{if(recorder&&recorder.state!=="inactive"){recorder.stop();startRec.disabled=false;stopRec.disabled=true;recStatus.textContent="Rekaman selesai. Dengarkan pratinjau sebelum menyimpan."}};
+saveRec.onclick=async()=>{if(!pendingBlob)return;await addDB("records",{title:recordName.value.trim()||"Latihan tilawah",maqam:recordMaqam.value,ayah:recordAyah.value.trim(),blob:pendingBlob,created:Date.now()});pendingBlob=null;preview.hidden=true;saveRec.hidden=true;recordName.value=recordAyah.value="";recStatus.textContent="Rekaman tersimpan di perangkat ini.";renderRecords()}
+async function renderRecords(){let arr=await getAll("records");recordList.innerHTML=arr.length?arr.map(x=>`<div class="audio-row"><strong>${esc(x.title)}</strong><div class="muted">${esc(x.maqam)} · ${esc(x.ayah)}</div><audio controls src="${URL.createObjectURL(x.blob)}"></audio><button class="secondary" onclick="removeRecord(${x.id})">Hapus</button></div>`).join(""):'<p class="muted">Belum ada rekaman latihan.</p>'}
+async function removeRecord(id){await deleteDB("records",id);renderRecords()}
+(async()=>{await openDB();["focus","audioMaqam","recordMaqam"].forEach(fillSelect);renderMaqam();renderAyah();if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});})();
+</script>
+</body></html>
